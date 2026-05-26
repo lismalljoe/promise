@@ -9,7 +9,9 @@ import os, sys, time, json
 import pandas as pd
 import tushare as ts
 
-TOKEN = "6a42ad8d7302746250b16248747ca55fe96b331e261f67f8afaf257b"
+TOKEN = os.getenv("TUSHARE_TOKEN", "")
+if not TOKEN:
+    raise RuntimeError("请设置环境变量 TUSHARE_TOKEN")
 pro = ts.pro_api(TOKEN)
 
 OUT_DIR = r"D:\project\A股投资\数据\A股全市场日线"

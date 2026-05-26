@@ -43,7 +43,7 @@ def check_market():
     """拉全市场快照，检测异动"""
     try:
         import tushare as ts
-        pro = ts.pro_api("6a42ad8d7302746250b16248747ca55fe96b331e261f67f8afaf257b")
+        pro = ts.pro_api(os.getenv("TUSHARE_TOKEN", ""))
         # 当日行情
         today = datetime.now().strftime("%Y%m%d")
         df = pro.daily(trade_date=today)

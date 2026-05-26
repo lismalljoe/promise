@@ -1,0 +1,3 @@
+[20:59:58] R3 Runner v2 starting
+[21:00:01] SKIP dual_low - already has results
+[21:00:01] START deep_value
