@@ -1,0 +1,32 @@
+# 数据文件（过大，不适合Git）
+数据/
+*.parquet
+*.csv
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# 结果JSON（频繁变动，过大）
+引擎_v6/*.json
+引擎_v6/results_old/
+
+# 系统
+.claude/
+.git/
+.DS_Store
+Thumbs.db
+
+# API密钥
+*api_key*
+*secret*
+*.env
+
+# 嵌套git仓库
+历史归档/实验项目/
+
+# Node
+node_modules/

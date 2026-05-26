@@ -1,0 +1,99 @@
+{
+  "engine": {
+    "name": "尾盘摸彩",
+    "version": "1.0.0",
+    "description": "Promise v5.0 尾盘摸彩信号引擎 — 全A级数据(OHLCV+成交量+8状态)，零D级依赖",
+    "based_on": "R3莉莉终裁 2026-05-26 · 二元门禁+因子评分排序 · ATR动态止损"
+  },
+  "data": {
+    "db_root": "D:/PromiseDB",
+    "daily_dir": "D:/PromiseDB/tushare/daily",
+    "parquet_pattern": "daily_{year}.parquet"
+  },
+  "market": {
+    "quadrant": "震荡偏强",
+    "mode": "tail_scalp",
+    "comment": "运行时由L2周度判断更新；此处为默认值"
+  },
+  "gates": {
+    "tier1_eligibility": {
+      "price_min": 1.0,
+      "price_max": 25.0,
+      "_price_note": "1手≤2,500元 → 单价≤25元",
+      "high_filter_factor": 0.90,
+      "_high_filter_note": "close < 60日高×0.90 (V5验证: 0.90最优73.8%胜率 > 原0.95的73.4%)",
+      "amount_min_千元": 50000,
+      "_amount_note": "日成交额≥5,000万元",
+      "hv20_min": 0.25,
+      "_hv20_note": "年化波动率≥25%",
+      "turnover_min_pct": 2.0,
+      "_turnover_note": "换手率≥2%",
+      "min_history_days": 60,
+      "_min_history_note": "至少60个交易日历史数据"
+    },
+    "tier2_signal": {
+      "trend_above_ma20": true,
+      "vol_ratio_min": 1.0,
+      "_vol_ratio_note": "5日均量/20日均量 ≥ 1.0",
+      "pct_chg_min": 0,
+      "_tier2_logic": "至少满足(close>MA20) OR (pct_chg>0 AND vol_ratio>1.0)"
+    }
+  },
+  "factors": {
+    "weights": {
+      "alpha184_reversal": 0.25,
+      "_alpha184_note": "gtja191_184: 反转因子 IC=0.043 IR=0.292(最高) — VWAP下方+缩量",
+      "alpha120_vwap": 0.25,
+      "_alpha120_note": "gtja191_120: VWAP偏离比 IC=0.050(最高) IR=0.268",
+      "alpha114_vol_vol": 0.20,
+      "_alpha114_note": "gtja191_114: 量+波动+量价相关 IC=0.047 IR=0.221",
+      "alpha163_vol_vwap": 0.15,
+      "_alpha163_note": "gtja191_163: 量能×VWAP高位 IC=0.040 IR=0.208",
+      "alpha054_micro": 0.05,
+      "_alpha054_note": "gtja191_054: 日内波动+量价背离 IC=0.036 IR=0.194",
+      "pa_bonus": 0.10,
+      "_pa_bonus_note": "PA形态加分：看涨+0.1, 中性0, 看跌-0.1"
+    },
+    "top_n": 5,
+    "_source": "vibe-trading Alpha Zoo bench CSI300 2024-2025, v2.0 2026-05-26"
+  },
+  "risk": {
+    "capital": 20000,
+    "per_trade_risk": 400,
+    "per_trade_risk_pct": 0.02,
+    "stop_distance_min_pct": 0.01,
+    "stop_distance_max_pct": 0.05,
+    "atr_period": 14,
+    "atr_multiplier": 1.0,
+    "_stop_formula": "止损价=close - ATR(14)×1.0; 止损距离=ATR(14)/close; 门禁1%-5%"
+  },
+  "position": {
+    "max_total": 3,
+    "max_daily_trades": 1,
+    "max_monthly_trades": 20,
+    "max_single_pct": 0.25,
+    "min_cash_pct": 0.10,
+    "max_per_industry": 1,
+    "lot_size": 100
+  },
+  "quadrant_limits": {
+    "牛市": {"tail_scalp": 1, "swing_trend": 2, "bear_bounce": 0, "max_cap_pct": 0.80},
+    "震荡偏强": {"tail_scalp": 2, "swing_trend": 1, "bear_bounce": 1, "max_cap_pct": 0.70},
+    "震荡偏弱": {"tail_scalp": 2, "swing_trend": 0, "bear_bounce": 1, "max_cap_pct": 0.60},
+    "熊市": {"tail_scalp": 1, "swing_trend": 0, "bear_bounce": 1, "max_cap_pct": 0.40}
+  },
+  "hot_cold_hand": {
+    "standard":   {"trigger": "初始",   "risk_budget": 400},
+    "hot_1":      {"trigger": "连胜3笔", "risk_budget": 500},
+    "hot_2":      {"trigger": "连胜5笔", "risk_budget": 600},
+    "cold_1":     {"trigger": "连亏2笔", "risk_budget": 300},
+    "cold_2":     {"trigger": "连亏3笔", "risk_budget": 200},
+    "stop":       {"trigger": "连亏5笔", "risk_budget": 0, "duration_days": 5},
+    "stop_recover":{"trigger": "停仓结束", "risk_budget": 300, "_note": "5天后恢复至冷手1"}
+  },
+  "output": {
+    "signal_dir": "D:/PromiseDB/decisions/trade_signals",
+    "log_dir": "D:/PromiseDB/decisions/logs",
+    "signal_filename": "tail_scalp_signals_{date}.json"
+  }
+}
