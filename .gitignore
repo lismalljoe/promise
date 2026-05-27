@@ -3,6 +3,14 @@
 *.parquet
 *.csv
 
+# 回测结果JSON（频繁变动，过大）
+回测数据/
+引擎_v6/*.json
+引擎_v6/results_old/
+引擎_v6/*.txt
+引擎_v6/*.log
+引擎_v6/bank_codes.txt
+
 # Python
 __pycache__/
 *.pyc
@@ -10,12 +18,15 @@ __pycache__/
 .venv/
 venv/
 
-# 结果JSON（频繁变动，过大）
-引擎_v6/*.json
-引擎_v6/results_old/
+# Claude Code内部文件
+.claude/
+.agents/
+skills-lock.json
+
+# GitHub Actions（非本项目）
+.github/
 
 # 系统
-.claude/
 .git/
 .DS_Store
 Thumbs.db
@@ -24,9 +35,11 @@ Thumbs.db
 *api_key*
 *secret*
 *.env
+.env.*
 
 # 嵌套git仓库
 历史归档/实验项目/
+历史归档/非核心资料/
 
 # Node
 node_modules/

@@ -1,1 +1,0 @@
-{"optimal": 0.9, "results": {"0.9": {"signals": 200013, "win_rate": 73.8}, "0.93": {"signals": 231621, "win_rate": 73.5}, "0.95": {"signals": 251066, "win_rate": 73.4}, "0.97": {"signals": 267185, "win_rate": 73.3}, "0.99": {"signals": 278378, "win_rate": 73.3}}, "elapsed_s": 50}
